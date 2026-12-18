@@ -1,0 +1,15 @@
+{
+ "defaults":{"weight":0.25,"warm":0.08,"decay":0,"sigma":0.05,"minimum":0.5,"width_factor":0.25,"patch":"nearest","seed":42,"epochs":5,"batch":1,"accum":1,"workers":1,"lr":0.00002,"head_lr":0.0001,"freeze_steps":0},
+ "E0":{"weight":0},
+ "E1":{"hard":true},
+ "E2":{},
+ "E3":{"confidence":true},
+ "E4":{"confidence":true,"cross":true},
+ "E5":{"confidence":true,"patch":"mixture"},
+ "E6":{"geometry":0.01},
+ "E7":{"bda":true},
+ "E8":{"fb":true},
+ "E9":{"lovasz":0.1},
+ "E10":{"aux":0.02},
+ "low":{"weight":0.1},"high":{"weight":0.5}
+}

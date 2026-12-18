@@ -1,0 +1,4 @@
+omegaconf==2.3.0
+einops==0.8.1
+addict==2.4.0
+safetensors==0.6.2
