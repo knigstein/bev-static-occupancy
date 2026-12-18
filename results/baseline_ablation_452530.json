@@ -1,0 +1,147 @@
+{
+  "weights": [
+    0.45,
+    0.25,
+    0.3
+  ],
+  "stage": "select",
+  "models": {
+    "v2": {
+      "threshold": 0.325,
+      "tp": 663131,
+      "fp": 269085,
+      "fn": 132948,
+      "iou": 0.6225623472066273
+    },
+    "FB": {
+      "threshold": 0.365,
+      "tp": 652478,
+      "fp": 265577,
+      "fn": 143601,
+      "iou": 0.6145851386889916
+    },
+    "E2": {
+      "threshold": 0.365,
+      "tp": 649585,
+      "fp": 242163,
+      "fn": 146494,
+      "iou": 0.6256585651514772
+    },
+    "ensemble": {
+      "threshold": 0.365,
+      "tp": 672694,
+      "fp": 258952,
+      "fn": 123385,
+      "iou": 0.6376059092102507
+    },
+    "without_v2": {
+      "threshold": 0.365,
+      "tp": 671472,
+      "fp": 256079,
+      "fn": 124607,
+      "iou": 0.6381855196652975
+    },
+    "without_FB": {
+      "threshold": 0.365,
+      "tp": 665850,
+      "fp": 254234,
+      "fn": 130229,
+      "iou": 0.6339538785105011
+    },
+    "without_E2": {
+      "threshold": 0.365,
+      "tp": 664001,
+      "fp": 260231,
+      "fn": 132078,
+      "iou": 0.6286042923005557
+    }
+  },
+  "errors": {
+    "all": {
+      "known": 1678996,
+      "common_fp": 158769,
+      "common_fn": 71431,
+      "disagree": 353418,
+      "ensemble_tp": 672694,
+      "ensemble_fp": 258952,
+      "ensemble_fn": 123385
+    },
+    "near": {
+      "known": 555858,
+      "common_fp": 41979,
+      "common_fn": 24142,
+      "disagree": 103454,
+      "ensemble_tp": 228728,
+      "ensemble_fp": 68827,
+      "ensemble_fn": 40489
+    },
+    "mid": {
+      "known": 413840,
+      "common_fp": 43023,
+      "common_fn": 15302,
+      "disagree": 77888,
+      "ensemble_tp": 170752,
+      "ensemble_fp": 64786,
+      "ensemble_fn": 26032
+    },
+    "far": {
+      "known": 709298,
+      "common_fp": 73767,
+      "common_fn": 31987,
+      "disagree": 172076,
+      "ensemble_tp": 273214,
+      "ensemble_fp": 125339,
+      "ensemble_fn": 56864
+    },
+    "boundary": {
+      "known": 399627,
+      "common_fp": 73441,
+      "common_fn": 43903,
+      "disagree": 119106,
+      "ensemble_tp": 132438,
+      "ensemble_fp": 106388,
+      "ensemble_fn": 67610
+    }
+  },
+  "results": {
+    "reconstructed": {
+      "tp": 670406,
+      "fp": 256306,
+      "fn": 125673,
+      "iou": 0.6370349254312823,
+      "groups": 144,
+      "groups_with_count_changes": 0,
+      "paired_95": [
+        0.0,
+        0.0
+      ],
+      "worst_leave_one_day_out": 0.0
+    },
+    "direct": {
+      "tp": 664114,
+      "fp": 243467,
+      "fn": 131965,
+      "iou": 0.6388500364582231,
+      "groups": 144,
+      "groups_with_count_changes": 139,
+      "paired_95": [
+        -0.0005744611206160127,
+        0.004880369839103072
+      ],
+      "worst_leave_one_day_out": 0.0012604711493496845
+    },
+    "disagreement": {
+      "tp": 663250,
+      "fp": 239980,
+      "fn": 132829,
+      "iou": 0.6401662453586138,
+      "groups": 144,
+      "groups_with_count_changes": 139,
+      "paired_95": [
+        -0.00023139301364663855,
+        0.0079481694001848
+      ],
+      "worst_leave_one_day_out": 0.0019132235524166319
+    }
+  }
+}

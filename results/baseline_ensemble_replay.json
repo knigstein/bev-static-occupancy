@@ -1,0 +1,35 @@
+{
+  "frames": 2000,
+  "changed_frames": 0,
+  "added": 0,
+  "removed": 0,
+  "changed_cells": 0,
+  "archive_sha256": "9d263d3ad7f8973c39fc0d4f39660eccb0905f550adaae8a2f39ce5ae666dc46",
+  "inputs": {
+    "FB": {
+      "sha256": "6714d63baf2f2d7625b8810f331136d9cfc25bd01a4360192f6590161e1a9444",
+      "shape": [
+        2000,
+        1,
+        188,
+        126
+      ],
+      "dtype": "float16",
+      "crc": true,
+      "order": {}
+    },
+    "E2": {
+      "sha256": "183d10632975b990aa8bb93ab5e062b93a554c86e5a9e85c6fb319652022dace",
+      "shape": [
+        2000,
+        1,
+        188,
+        126
+      ],
+      "dtype": "float16",
+      "crc": true,
+      "order": {}
+    }
+  },
+  "threshold": 0.365
+}
