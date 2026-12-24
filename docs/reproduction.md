@@ -6,9 +6,12 @@ Run commands from the project root. There are three levels of verification. The 
 
 ```bash
 python tools/verify_results.py
+python tools/verify_study.py
 ```
 
-The expected full-validation control is 0.618116. The two candidates score 0.620328 and 0.620596 after calibration. Both return a negative release decision. The verifier checks the same arithmetic as the study using only counts. The paired uncertainty intervals are stored estimates. Recomputing them requires per-group predictions.
+The second command reads [the later study](../results/study.json). It checks confusion totals, reconstructed scores, eight cumulative changes, the net number of repaired decisions and K66/K68 intersection and union counts. Expect **C67 → C68 +0.60519 pp**. The rounded early rows without confusion counts, reported platform scores, frame means and bootstrap intervals are historical observations. The verifier cannot independently recover them from pooled counts.
+
+For the first command, the expected full-validation control is 0.618116. The two candidates score 0.620328 and 0.620596 after calibration. Both return a negative release decision. The verifier checks the same arithmetic as the study using only counts. The paired uncertainty intervals are stored estimates. Recomputing them requires per-group predictions.
 
 The archived JSON files under [results](../results/) contain historical field names. In the two full three-model reports, read each split's `ensemble_452530` for the raw ensemble and `candidate` for the reconstructed CPU control. Read `direct_comparison[split].calibrated` for the challenger. The top-level split field `base` describes the older two-model proxy. Calculating a gain against it would answer a different question.
 
@@ -22,11 +25,27 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pytest -q
 python tools/plot_results.py
+python tools/plot_study.py
 ```
 
-The project uses standalone training directories with local imports. Run a trainer as a script from the root. Run CPU experiments as modules. The root conftest isolates identically named model modules during test collection. The public snapshot passed 66 tests locally with one calibration test skipped because the private dataset was absent. CI runs the smaller CPU suite and aggregate checks. No GPU job starts during these checks.
+The project uses standalone training directories with local imports. Run a trainer as a script from the root. Run CPU experiments as modules. The root conftest isolates identically named model modules during test collection. The camera calibration integration test skips automatically if the private validation CSV is absent. Plot scripts write to the docs directory. Font and library versions can change the rendered PNGs. CI runs the smaller CPU suite and aggregate checks. No GPU job starts during these checks.
 
-## 3. Data-dependent replay
+## 3. Run the later components independently
+
+The two extracted modules have no file or network access. Their tests construct inputs in memory.
+
+```bash
+python -m pytest -q research/tests
+```
+
+- [Gallery](../research/gallery.py) — pass two `Scenes` batches and donor labels to `correction(query, donors, donor_labels)`. Each batch uses C59 scores of shape `[N, 188, 126]`, visual and colour descriptors of shape `[N, D]` with matching widths across batches for each modality, and numeric vehicle, trip, phase and day arrays of length N. Use one ID namespace. Missing visual features must be regenerated. Donor labels use 0, 1 and 255. The function excludes same-vehicle and same-trip pairs and returns an additive correction. The caller chooses eligible dates and splits, masks protected donor labels to 255 and limits query batch size. Keep the donor pool fixed across batches because it determines the normalization.
+- [K68](../research/ray_pyramid.py) — call `RayPyramid()(tokens, projection)` with int8 tokens of shape `[B, V, 24, 48, 96]` quantized at scale 20 and float32 car-to-normalized-image matrices of shape `[B, V, 3, 4]`. The two logits represent annotation availability and occupancy. Pass these logits, the returned visibility mask and targets of shape `[B, 188, 126]` to `criterion`. The encoder, fitted whitening transform and learned weights are external.
+
+During extraction the head was compared with the run implementation using the same checkpoint and synthetic inputs. Outputs, mask and loss matched. For a 39-query sample with 1,000 reference frames, the gallery correction differed from the cached implementation by less than 2 × 10⁻⁸ in absolute value. These checks required private artifacts. The included synthetic tests cover the input contracts, exclusions, visibility and gradients.
+
+Neither module assembles C68. A full replay would additionally require the historical C59 and C67 score fields, drive relationships, reference labels, other corrections and model exports. The commands below describe the earlier systems in [the first chapter](early-experiments.md).
+
+## 4. Data-dependent replay of the early experiments
 
 Obtain competition files through the authorized distribution channel. Keep each CSV and the relative paths it references intact. The CPU readers use the following layout.
 
@@ -62,7 +81,7 @@ python -m cpu_bev.search --proxy-dir "$HOME/Downloads" --visual
 python -m cpu_bev.candidates remaining
 ```
 
-### Reproduce the final comparison
+### Reproduce the historical 20/30/50 comparison
 
 Set `E2_VAL` to the path of the verified E2 validation export. Use the same cached inputs across runs. The first command reproduces the proxy control, the next two evaluate the complete 45/25/30 blend, and the last two reproduce selection and full validation of the reweighted candidate.
 
@@ -75,7 +94,7 @@ python -m cpu_bev.sweep_weights --e2-val "$E2_VAL"
 python -m cpu_bev.validate_203050 --e2-val "$E2_VAL"
 ```
 
-The correction stage fits on a seeded sample of 20% of known overlap cells. Full-validation estimates replace the overlap predictions with grouped out-of-fold predictions. Tuning uses selection, followed by a calibration sweep from 0.315 through 0.415 in steps of 0.005. A challenger must improve full-validation occupied IoU by at least 0.003 over the replayed control and improve audit IoU. The standalone `submit.py` implements an earlier route with a different validation report. Use the frozen experiment's own gate when reproducing the latest comparison.
+The correction stage fits on a seeded sample of 20% of known overlap cells. Full-validation estimates replace the overlap predictions with grouped out-of-fold predictions. Tuning uses selection, followed by a calibration sweep from 0.315 through 0.415 in steps of 0.005. A challenger must improve full-validation occupied IoU by at least 0.003 over the replayed control and improve audit IoU. The standalone `submit.py` implements an earlier route with a different validation report. Use the frozen experiment's own gate when reproducing the 20/30/50 comparison.
 
 ### Optional historical test replay
 

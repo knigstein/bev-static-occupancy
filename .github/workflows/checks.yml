@@ -13,5 +13,6 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-cpu.txt
       - run: python tools/verify_results.py
+      - run: python tools/verify_study.py
       - run: python -m pip install -r requirements-cpu.txt
-      - run: python -m pytest -q cpu_bev
+      - run: python -m pytest -q cpu_bev research/tests/test_gallery.py research/tests/test_study.py

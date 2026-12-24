@@ -45,5 +45,21 @@ secrets.*
 *.csv
 *.jsonl
 *.json
-!results/*.json
+# Existing aggregate reports are tracked. Opt in new reports individually.
+!results/study.json
 !lss_v2_depth_distill/experiments.json
+
+# Private research workspace and local exports
+.kaggle/
+*.ipynb
+*.parquet
+*.joblib
+*.npy.*
+*.npz.*
+*.pkl.*
+*.7z
+*.bin.*
+*.safetensors.*
+*.pt.*
+*.pth.*
+/research/next_bev/
