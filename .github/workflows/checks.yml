@@ -1,9 +1,9 @@
-name: Research checks
+name: BEV
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  cpu:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -11,8 +11,6 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: requirements-cpu.txt
-      - run: python tools/verify_results.py
-      - run: python tools/verify_study.py
-      - run: python -m pip install -r requirements-cpu.txt
-      - run: python -m pytest -q cpu_bev research/tests/test_gallery.py research/tests/test_study.py
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements.txt
+      - run: python train_bev.py check
