@@ -14,3 +14,5 @@ jobs:
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install -r requirements.txt
       - run: python train_bev.py check
+      - run: python -m unittest discover -v
+      - run: python -m experiments.replay
