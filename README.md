@@ -1,6 +1,6 @@
 # Mapping static obstacles from four cameras
 
-**English** · [Русский](README.ru.md) &nbsp; | &nbsp; [Architecture](docs/architecture.md) · [Experiments](docs/experiments.md) · [MIT license](LICENSE)
+**English** · [Русский](README.ru.md) &nbsp; | &nbsp; [Architecture](docs/architecture.md) · [Experiments](docs/experiments.md) · [Hidden-space research](hidden-space/) · [MIT license](LICENSE)
 
 A guardrail can extend beyond the frame. Even when its length is unknown, we can use four calibrated cameras to predict **which patches of ground are blocked**. The output is a bird’s-eye view (BEV) of the next 150 m of road.
 
@@ -69,3 +69,7 @@ The command applies the C101 decision rules to a synthetic road with 26 delibera
 **Scope.** C101 processes recorded drives offline, including later frames, other passes and dataset-specific rules. The full submission scores above are historical. The public code trains IPM from scratch and implements the last C101 rules. Rebuilding the competition ensemble would additionally require the original upstream models, retrieval database and intermediate predictions. No dataset or trained weights are distributed here.
 
 [Source of the figures](experiments/figures.py) · [Tests](tests/test_experiments.py)
+
+## Related research
+
+[Where should a vehicle look when the road is hidden?](hidden-space/) We use recorded LiDAR and radar measurements to study how a vehicle can choose one direction to check for a new obstacle. The study includes its own experiments on nuScenes, geometry tests on Argoverse 2 and a CPU check of the published results.

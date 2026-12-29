@@ -1,0 +1,7 @@
+mode,group,model,n,selected,positive,hit
+dev,none,G,266673,8954,1354,426
+dev,none,H,266673,7602,1354,416
+dev,memory,G,23402,1846,400,137
+dev,memory,H,23402,3605,400,188
+dev,incomplete,G,77721,2960,599,219
+dev,incomplete,H,77721,2553,599,206

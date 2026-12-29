@@ -1,0 +1,9 @@
+# Publish only the curated result tables. Raw scans and fitted models stay outside the project.
+!/results/*.csv
+*.joblib
+*.feather
+*.pkl
+*.tar*
+/scratch/
+/data/
+/checkpoints/

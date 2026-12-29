@@ -1,0 +1,5 @@
+sample,observations,positive_frames,pairs,objects,scenes,logs
+all,12791,137,218,201,71,37
+brake_or_turn,12791,44,62,60,28,21
+turn,12791,24,34,33,16,14
+no_neighbour,12791,47,71,65,29,19

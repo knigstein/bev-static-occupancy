@@ -1,0 +1,7 @@
+group,n,pairs,sequences,position,distance,neighbour,velocity,motion,neutral,any
+clear,384,1066,162,30,71,82,85,89,79,96
+one_second,297,513,139,16,26,48,49,49,43,58
+first_hit,345,967,152,27,64,77,79,82,74,91
+first_label,345,966,152,27,64,77,79,82,74,91
+cone,356,991,160,25,63,76,78,83,72,88
+barrel,60,150,21,5,11,11,13,12,12,12

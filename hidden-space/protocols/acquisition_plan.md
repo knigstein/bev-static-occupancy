@@ -1,0 +1,10 @@
+# Acquisition after strong controls · 20:04 MSK
+
+Exploratory extension. The matched random rule in ground.py raised low-hit yield from 13.05% to 14.50%. Initial score groups are known. Test with a stronger baseline.
+
+Use the same 5,950 short-gap frames and 290,704 candidate locations as ground.py, as well as the subset with no earlier evidence. Rank up to 10 eligible locations per frame regardless of predicted opening. The primary outcome is at least one low point in a later four-ring scan, including locations screened out in neither arm. Additional outcomes are ≥3 low points at the same selections, a later elevated return (possibly a moving object), and the first supported static annotation in the existing four-step window. Report the last two both as dedicated rankings and outcomes on the low-return policy. None confirms free space. Tests of the low-return policy on static centres are diagnostic only.
+
+Use all training cells. Cross-fit across five scene-log groups and transfer Boston ↔ Singapore. Use the predefined boosting setup. Compare (1) location, horizon and expected position relative to the extrapolated ego vehicle, (2) add scene mask, current measurements, memory, current known blocker geometry and opening prediction with frozen blockers, (3) add a single opening flag based on blocker velocities, (4) also a flag based on acceleration. Retain a same-weights check replacing the moving flag by the static one. Compare against always favouring closer points, and a 10th-percentile or top-1 budget only as secondary checks. No future pose among inputs. Count hits, differences, and uncertainty at the level of recordings. Exclude no frames based on future outcomes.
+
+Supplement for the external marker study after inspecting its validation and train-split results. Under the all-future-marker goal, train an additional position and nearest-distance baseline. Separate the effects of feature richness and target. Evaluate on unchanged AV2 and nuScenes (cross-fitted). No external fit. This is an exploratory factorial check.
+

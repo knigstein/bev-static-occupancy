@@ -1,0 +1,3 @@
+# Replication decision · 19:49 MSK
+
+Before reading external scores. Of 150 AV2 validation scenes, 35 have at least one query for one of the 100 eligible unique cone or barrel events. The strict first-label check has only 78 events. Seek a larger, separate test using the 700 public training sequences **only for evaluation**. Freeze the nuScenes fit and all parameters. Keep validation and replication separate. No transfers in the reverse direction. Verify prediction identities, include the distances-only baseline, report scene-level coverage, missing events and checks per query. A larger AV2 sample does not address the absence of sensor measurements on that dataset.

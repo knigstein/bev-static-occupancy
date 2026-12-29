@@ -1,0 +1,4 @@
+docs/figures/*.svg linguist-generated=true
+results/*.csv linguist-generated=true
+results/logs/*.csv.gz binary linguist-generated=true
+protocols/*.md text eol=lf

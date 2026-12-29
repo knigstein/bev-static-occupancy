@@ -1,0 +1,5 @@
+mode,k,model,frames,selected,eligible,labels,hits,frames_no_target
+held,10,G,1224,12240,329619,2384,880,553
+held,10,H,1224,12240,329619,2384,942,553
+held,10,Stratified,1224,12240,329619,2384,899,553
+held,10,Keep,1224,12240,329619,2384,887,553

@@ -1,0 +1,5 @@
+mode,k,model,frames,selected,eligible,labels,hits,frames_no_target
+dev,10,G,1376,13760,367796,2353,782,730
+dev,10,H,1376,13760,367796,2353,810,730
+dev,10,Stratified,1376,13760,367796,2353,803,730
+dev,10,Keep,1376,13760,367796,2353,778,730

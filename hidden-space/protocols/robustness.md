@@ -1,0 +1,4 @@
+# Last checks after review · 20:21 MSK
+
+Several outcomes are defined only for IDs with at least one return somewhere in the eligible pool. Evaluate the decision with a denominator independent of the presence of future sparse returns. Select every currently unannotated ID whose static box centre at the next archived scan projects into the current candidate mask. Report how many of these can, in principle, be reached by any archived point in the candidate mask, and how many are reached by the chosen sector. This is a different subset, since a point in an eligible cell does not require its box centre to be eligible. In witness.py also compare at least three points per ID and the exact first annotation frame with the original denominator unchanged. Repeat fixed vs first with all training rows in both arms. This jointly changes negative sampling and the learning distribution, so small changes cannot be uniquely attributed to the same-row constraint.
+
